@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1) تعريف تقرير PDF (ir.actions.report) -->
+    <record id="action_photo_job_qr_pdf" model="ir.actions.report">
+        <field name="name">Job QR Codes</field>
+        <field name="model">photo.job</field>
+        <field name="report_type">qweb-pdf</field>
+        <!-- اسم التمبليت الكامل -->
+        <field name="report_name">photo_job.report_photo_job_qr_pdf</field>
+        <field name="report_file">photo_job.report_photo_job_qr_pdf</field>
+        <field name="print_report_name">'QRs - %s' % (object.name)</field>
+    </record>
+
+    <!-- 2) قالب الـ PDF -->
+    <template id="report_photo_job_qr_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="job">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>
+                            QR Codes for Job:
+                            <t t-esc="job.name"/>
+                        </h2>
+
+                        <!-- شبكة الـ Subjects -->
+                        <div class="row" style="margin-top: 20px;">
+                            <t t-foreach="job.subject_ids" t-as="sub">
+                                <div class="col-3" style="padding: 10px; text-align: center;">
+
+                                    <!-- QR Code -->
+                                    <div t-field="sub.qr_payload"
+                                         widget="barcode"
+                                         options='{"type":"QR","width":150,"height":150,"humanreadable": false}'/>
+
+                                    <!-- اسم الشخص -->
+                                    <div style="margin-top: 8px; font-weight: 600;">
+                                        <t t-esc="sub.name"/>
+                                    </div>
+
+                                    <!-- باقي التفاصيل -->
+                                    <div style="font-size: 11px; color: #555;">
+                                        <t t-if="sub.email">
+                                            <div>
+                                                <t t-esc="sub.email"/>
+                                            </div>
+                                        </t>
+                                        <t t-if="sub.phone">
+                                            <div>
+                                                <t t-esc="sub.phone"/>
+                                            </div>
+                                        </t>
+                                        <t t-if="sub.contact_ids">
+                                            <t t-foreach="sub.contact_ids" t-as="contact">
+                                                <t t-if="contact.email and contact.name != sub.name">
+                                                    <div>
+                                                        <t t-esc="contact.email"/>
+                                                    </div>
+                                                </t>
+                                                <t t-if="contact.phone and contact.name != sub.name">
+                                                    <div>
+                                                        <t t-esc="contact.phone"/>
+                                                    </div>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </div>
+
+                                </div>
+                            </t>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
+

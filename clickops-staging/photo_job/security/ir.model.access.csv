@@ -1,0 +1,18 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_photo_job_admin,photo.job admin,model_photo_job,photo_job.group_photo_job_admin,1,1,1,1
+access_photo_job_user,photo.job user,model_photo_job,photo_job.group_photo_job_user,1,1,1,0
+access_photo_subject_admin,photo.subject admin,model_photo_subject,photo_job.group_photo_job_admin,1,1,1,1
+access_photo_subject_user,photo.subject user,model_photo_subject,photo_job.group_photo_job_user,1,1,1,0
+access_import_roster_wizard,import roster wizard,model_photo_job_import_roster_wizard,photo_job.group_photo_job_user,1,1,1,1
+access_photo_subject_photo_admin,photo.subject.photo admin,model_photo_subject_photo,photo_job.group_photo_job_admin,1,1,1,1
+access_photo_subject_photo_user,photo.subject.photo user,model_photo_subject_photo,photo_job.group_photo_job_user,1,1,1,0
+access_subscription_plan,access_subscription_plan,model_subscription_plan,base.group_system,1,1,1,1
+access_subscription_subscription,access_subscription_subscription,model_subscription_subscription,base.group_system,1,1,1,1
+access_subscription_storage,access_subscription_storage,model_subscription_storage,base.group_system,1,1,1,1
+access.photo.job.qrpack,access_photo_job_qrpack,model_photo_job_qrpack,,1,1,1,1
+access.photo.watermark.profile,model_photo_watermark_profile,model_photo_watermark_profile,,1,1,1,1
+access.photo.job.zip.import.wizard,access_photo_job_zip_import_wizard,model_photo_job_zip_import_wizard,,1,1,1,1
+access.product.auto.create.wizard,access_product_auto_create_wizard,model_product_auto_create_wizard,,1,1,1,1
+access.photo.job.create.wizard,access_photo_job_create_wizard,model_photo_job_create_wizard,,1,1,1,1
+access.photo.job.create.wizard.subject,access_photo_job_create_wizard_subject,model_photo_job_create_wizard_subject,,1,1,1,1
+

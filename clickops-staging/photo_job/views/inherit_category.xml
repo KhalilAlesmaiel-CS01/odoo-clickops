@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_public_category_form_inherit_description" model="ir.ui.view">
+        <field name="name">product.public.category.form.inherit.description</field>
+        <field name="model">product.public.category</field>
+        <field name="inherit_id" ref="website_sale.product_public_category_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- إضافة حقل الوصف تحت الاسم -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="description"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

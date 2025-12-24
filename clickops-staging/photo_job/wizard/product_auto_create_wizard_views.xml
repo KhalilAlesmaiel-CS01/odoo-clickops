@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ====================================================== -->
+    <!-- TREE VIEW                                               -->
+    <!-- ====================================================== -->
+    <record id="view_product_auto_create_tree" model="ir.ui.view">
+        <field name="name">product.auto.create.wizard.tree</field>
+        <field name="model">product.auto.create.wizard</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="product_name"/>
+                <field name="max_count"/>
+                <field name="category_id"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <!-- ====================================================== -->
+    <!-- FORM VIEW                                               -->
+    <!-- ====================================================== -->
+    <record id="view_product_auto_create_form" model="ir.ui.view">
+        <field name="name">product.auto.create.wizard.form</field>
+        <field name="model">product.auto.create.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Auto Create Products">
+
+                <sheet>
+                    <group>
+                        <field name="product_name"/>
+                        <field name="max_count"/>
+                    </group>
+
+                    <group>
+                        <field name="category_id" widget="many2many_tags"/>
+                        <field name="description"/>
+                    </group>
+
+                    <footer>
+                        <button name="action_create_products"
+                                type="object"
+                                class="btn-primary"
+                                string="Create Products"/>
+                        <button string="Discard"
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ====================================================== -->
+    <!-- ACTION                                                   -->
+    <!-- ====================================================== -->
+    <record id="action_product_auto_create" model="ir.actions.act_window">
+        <field name="name">Auto Create Products</field>
+        <field name="res_model">product.auto.create.wizard</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help">Use this form to generate products automatically.</field>
+    </record>
+
+
+    <!-- ====================================================== -->
+    <!-- MENU ITEM                                               -->
+    <!-- ====================================================== -->
+    <!--    <menuitem id="menu_product_auto_create"-->
+    <!--              name="Auto Create Products"-->
+    <!--              parent="photo_job.menu_photo_root"-->
+    <!--              action="action_product_auto_create"/>-->
+</odoo>

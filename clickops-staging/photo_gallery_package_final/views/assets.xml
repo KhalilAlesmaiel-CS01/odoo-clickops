@@ -1,0 +1,9 @@
+
+<odoo>
+  <template id="assets_frontend" inherit_id="web.assets_frontend">
+    <xpath expr="." position="inside">
+      <script src="/photo_gallery_package_final/static/src/js/gallery_select.js"></script>
+      <link rel="stylesheet" href="/photo_gallery_package_final/static/src/css/gallery_style.css"/>
+    </xpath>
+  </template>
+</odoo>

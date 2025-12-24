@@ -1,0 +1,115 @@
+<!--<odoo>-->
+<!-- <template id="gallery_packages_page">-->
+<!--   <t t-call="website.layout">-->
+
+<!--     <div class="container mt-4">-->
+
+<!--       <h2>Your Photos</h2>-->
+<!--       <div id="carouselPhotos" class="carousel slide" data-bs-ride="carousel">-->
+<!--         <div class="carousel-inner">-->
+<!--           <t t-foreach="photos" t-as="ph">-->
+<!--              <div t-attf-class="carousel-item #{'active' if i == 0 else ''}">-->
+<!--               <img t-att-src="'/web/image/product.template/%d/image_1920' % ph.id" class="d-block w-100" />-->
+<!--             </div>-->
+<!--           </t>-->
+<!--         </div>-->
+<!--         <button class="carousel-control-prev" type="button" data-bs-target="#carouselPhotos" data-bs-slide="prev">-->
+<!--           <span class="carousel-control-prev-icon"></span>-->
+<!--         </button>-->
+<!--         <button class="carousel-control-next" type="button" data-bs-target="#carouselPhotos" data-bs-slide="next">-->
+<!--           <span class="carousel-control-next-icon"></span>-->
+<!--         </button>-->
+<!--       </div>-->
+
+<!--       <h2 class="mt-5 mb-3">Packages</h2>-->
+
+<!--       <div id="packages-scroll">-->
+<!--         <t t-foreach="categories" t-as="cat">-->
+<!--           <div class="package-card">-->
+<!--              <h4><t t-esc="cat.name"/></h4>-->
+<!--              <a t-att-href="'/gallery/package/%d' % cat.id"-->
+<!--                 class="btn btn-primary mt-3">Select Package</a>-->
+<!--           </div>-->
+<!--         </t>-->
+<!--       </div>-->
+
+<!--     </div>-->
+<!--   </t>-->
+<!-- </template>-->
+<!--</odoo>-->
+<odoo>
+    <template id="gallery_packages_page" name="Gallery Packages Page">
+        <t t-call="website.layout">
+
+            <div class="container mt-4">
+
+                <!-- ===================== -->
+                <!--  SUBJECT PHOTOS       -->
+                <!-- ===================== -->
+
+                <h2>Your Photos</h2>
+
+                <t t-if="photos">
+                    <div style="width: 700px; margin: auto;">
+                        <div id="carouselPhotos" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                <t t-set="first" t-value="True"/>
+                                <t t-foreach="photos" t-as="ph">
+                                    <div t-attf-class="carousel-item #{'active' if first else ''}">
+                                        <img t-att-src="'/web/image/photo.subject.photo/%s/image' % ph.id"
+                                             style="width: 500px; height: 350px; object-fit: cover; margin: auto;"
+                                             class="rounded shadow-sm d-block"/>
+                                    </div>
+                                    <t t-set="first" t-value="False"/>
+                                </t>
+                            </div>
+
+                            <button class="carousel-control-prev" type="button"
+                                    data-bs-target="#carouselPhotos" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+
+                            <button class="carousel-control-next" type="button"
+                                    data-bs-target="#carouselPhotos" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <p>No photos available.</p>
+                </t>
+
+
+                <!-- ===================== -->
+                <!--  PACKAGES SECTION     -->
+                <!-- ===================== -->
+
+                <h2 class="mt-5 mb-3">Packages</h2>
+
+                <div id="packages-scroll" class="d-flex flex-wrap gap-4">
+
+                    <t t-foreach="categories" t-as="cat">
+                        <div class="border p-3 rounded shadow-sm" style="width:250px;">
+                            <h4>
+                                <t t-esc="cat.name"/>
+                            </h4>
+                            <h6>
+                                <t t-esc="cat.description"/>
+                            </h6>
+
+                            <a t-att-href="'/gallery/package/%d' % cat.id"
+                               class="btn btn-primary mt-3 w-100">
+                                Select Package
+                            </a>
+                        </div>
+                    </t>
+
+                </div>
+
+            </div>
+
+        </t>
+    </template>
+</odoo>

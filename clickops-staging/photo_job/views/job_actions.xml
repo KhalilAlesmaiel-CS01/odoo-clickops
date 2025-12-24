@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- ✅ Archive -->
+<!--    <record id="action_photo_job_archive" model="ir.actions.server">-->
+<!--        <field name="name">Archive Jobs</field>-->
+<!--        <field name="model_id" ref="model_photo_job"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="binding_model_id" ref="model_photo_job"/>-->
+<!--        &lt;!&ndash;        <field name="binding_type">action</field>&ndash;&gt;-->
+<!--        <field name="code">model.action_bulk_archive()</field>-->
+<!--    </record>-->
+<!--    <record id="action_photo_job_unarchive" model="ir.actions.server">-->
+<!--        <field name="name">unArchive Jobs</field>-->
+<!--        <field name="model_id" ref="model_photo_job"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="binding_model_id" ref="model_photo_job"/>-->
+<!--        &lt;!&ndash;        <field name="binding_type">action</field>&ndash;&gt;-->
+<!--        <field name="code">model.action_bulk_unarchive()</field>-->
+<!--    </record>-->
+
+    <!-- 🚫 Unpublish -->
+    <record id="action_photo_job_unpublish" model="ir.actions.server">
+        <field name="name">Unpublish Jobs</field>
+        <field name="model_id" ref="model_photo_job"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_photo_job"/>
+        <!--        <field name="binding_type">action</field>-->
+        <field name="code">model.action_bulk_unpublish()</field>
+    </record>
+
+    <!-- 📤 Export CSV -->
+    <record id="action_photo_job_export_csv" model="ir.actions.server">
+        <field name="name">Export Jobs (CSV)</field>
+        <field name="model_id" ref="model_photo_job"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_photo_job"/>
+        <!--        <field name="binding_type">action</field>-->
+        <field name="code">model.action_bulk_export_csv()</field>
+    </record>
+
+    <!-- 🧾 Generate QR Pack -->
+    <record id="action_photo_job_generate_qrs" model="ir.actions.server">
+        <field name="name">Generate QR Pack</field>
+        <field name="model_id" ref="model_photo_job"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="model_photo_job"/>
+        <!--        <field name="binding_type">action</field>-->
+        <field name="code">model.action_bulk_generate_qrs()</field>
+    </record>
+</odoo>

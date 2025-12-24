@@ -1,0 +1,61 @@
+<odoo>
+<template id="package_detail_page">
+    <t t-call="website.layout">
+
+        <div class="container mt-5 package-detail-root">
+
+            <h2 t-esc="category.name"/>
+
+            <t t-foreach="products" t-as="prod">
+
+                <div class="my-5 p-3 border rounded package-section"
+                     t-att-data-prod-id="prod.id"
+                     t-att-data-max="prod.max_count">
+
+                    <h3>
+                        <t t-esc="prod.name"/> —
+                        (Max: <t t-esc="prod.max_count"/> photos)
+                    </h3>
+
+                    <div class="row mt-3">
+
+                        <t t-foreach="photos" t-as="ph">
+                            <div class="col-4 mb-4 text-center photo-box"
+                                 t-att-data-photo-id="ph.id"
+                                 t-att-data-prod-id="prod.id"
+                                 style="border:1px solid #ccc; padding:10px; border-radius:6px;">
+
+                                <img t-att-src="'/web/image/photo.subject.photo/%s/image' % ph.id"
+                                     class="img-fluid rounded"
+                                     style="max-height:160px; object-fit:cover; width:100%;"/>
+
+                                <div class="mt-2 d-flex justify-content-center align-items-center">
+                                    <button class="btn btn-sm btn-outline-secondary photo-minus"
+                                            t-att-data-prod="prod.id"
+                                            t-att-data-photo="ph.id">−</button>
+
+                                    <span class="mx-3 photo-count"
+                                          t-att-id="'count-%s-%s' % (prod.id, ph.id)">0</span>
+
+                                    <button class="btn btn-sm btn-primary photo-plus"
+                                            t-att-data-prod="prod.id"
+                                            t-att-data-photo="ph.id">+</button>
+                                </div>
+                            </div>
+                        </t>
+
+                    </div>
+
+                </div>
+
+            </t>
+
+            <button id="add-to-cart" class="btn btn-success mt-4 w-100">
+                Add Selected Photos to Cart
+            </button>
+
+        </div>
+
+    </t>
+</template>
+</odoo>

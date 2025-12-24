@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "Photo Job & Subjects (Roster + QR)",
+    "version": "17.0.1.0.0",
+    "summary": "Job-based student/subject management with roster import and QR codes",
+    "depends": ["base", "contacts", "account", "sale_management", "product", "website","website_sale"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/ir_sequence.xml",
+        "views/photo_job_qr_report.xml",
+        "views/job_views.xml",
+        "views/subject_views.xml",
+        "views/subject_photo_views.xml",
+        "views/inherit_partner_views.xml",
+        "views/subscription_plan_views.xml",
+        "views/subscription_storage_views.xml",
+        "views/subject_photo_views.xml",
+        "wizard/import_roster_wizard_views.xml",
+        "views/job_actions.xml",
+        "views/water_mark_views.xml",
+        "views/subject_templates.xml",
+        "wizard/zip_import_wizard_views.xml",
+        "wizard/product_auto_create_wizard_views.xml",
+        "views/inherit_category.xml",
+        "views/job_creation_wizard_views.xml",
+    ],
+    "license": "LGPL-3",
+}
+

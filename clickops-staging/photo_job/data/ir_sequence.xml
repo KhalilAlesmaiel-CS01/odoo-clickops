@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Job Sequence J00000 -->
+    <record id="seq_photo_job" model="ir.sequence">
+        <field name="name">Photo Job</field>
+        <field name="code">photo.job</field>
+        <field name="prefix">J</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+
+    </record>
+</odoo>

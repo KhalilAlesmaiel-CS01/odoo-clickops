@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    
+    <url>
+        <loc>http://31.24.227.142:8069/contactus</loc>
+        <lastmod>2025-11-13</lastmod>
+    </url><url>
+        <loc>http://31.24.227.142:8069/gallery/packages</loc>
+    </url><url>
+        <loc>http://31.24.227.142:8069/website/info</loc>
+    </url><url>
+        <loc>http://31.24.227.142:8069/terms</loc>
+    </url><url>
+        <loc>http://31.24.227.142:8069/shop</loc>
+    </url><url>
+        <loc>http://31.24.227.142:8069/shop/category/premium-package-1</loc>
+    </url><url>
+        <loc>http://31.24.227.142:8069/shop/category/digital-photos-2</loc>
+    </url><url>
+        <loc>http://31.24.227.142:8069/</loc>
+    </url>
+</urlset>

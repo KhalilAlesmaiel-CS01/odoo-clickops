@@ -1,0 +1,19 @@
+
+<odoo>
+ <record id="view_product_template_form_inherit_gallery" model="ir.ui.view">
+   <field name="name">product.template.gallery</field>
+   <field name="model">product.template</field>
+   <field name="inherit_id" ref="product.product_template_form_view"/>
+   <field name="arch" type="xml">
+
+     <xpath expr="//sheet/notebook" position="inside">
+       <page string="Gallery">
+         <group>
+           <field name="max_count"/>
+         </group>
+       </page>
+     </xpath>
+
+   </field>
+ </record>
+</odoo>

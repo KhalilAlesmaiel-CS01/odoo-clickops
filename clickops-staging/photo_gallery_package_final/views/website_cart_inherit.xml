@@ -1,0 +1,7 @@
+<odoo>
+    <template id="cart_continue_shopping_redirect" inherit_id="website_sale.cart">
+        <xpath expr="//a[contains(@class, 'continue-shopping')]" position="attributes">
+            <attribute name="href">/gallery/packages</attribute>
+        </xpath>
+    </template>
+</odoo>

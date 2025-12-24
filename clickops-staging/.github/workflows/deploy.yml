@@ -1,0 +1,86 @@
+name: Deploy Odoo 17 to VPS (Safe & Smart Deploy)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH connection
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H 31.24.227.142 >> ~/.ssh/known_hosts
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+
+      - name: Deploy to VPS
+        run: |
+          ssh -o StrictHostKeyChecking=no mariam@31.24.227.142 << 'EOF'
+            set -e
+
+            echo '💾 Creating PostgreSQL backup...'
+            mkdir -p /home/mariam/odoo17/clickops/backups
+            BACKUP_FILE=/home/mariam/odoo17/clickops/backups/clickops-$(date +%Y-%m-%d_%H-%M-%S).sql
+            sudo -u postgres pg_dump clickops > $BACKUP_FILE
+            gzip $BACKUP_FILE
+            echo "✅ Backup created: $BACKUP_FILE.gz"
+
+            echo '🧹 Cleaning old backups (older than 7 days)...'
+            find /home/mariam/odoo17/clickops/backups -type f -name 'clickops-*.sql.gz' -mtime +7 -delete
+            echo '✅ Old backups cleaned.'
+
+            echo '📦 Syncing latest ClickOps app source...'
+            cd /home/mariam/odoo17/clickops
+
+            if [ ! -d .git ]; then
+              echo '🆕 First-time setup: cloning ClickOps repo...'
+              git clone git@github.com:ClickOps-Od/clickops-staging.git .
+            else
+              echo '🔄 Pulling latest changes from repo...'
+              git reset --hard
+              git pull origin main
+            fi
+
+            echo '🐍 Checking Python virtual environment...'
+            if [ ! -d "venv" ]; then
+              echo 'Creating new virtual environment...'
+              python3 -m venv venv
+            fi
+
+            echo '🔌 Activating venv...'
+            source venv/bin/activate
+
+            echo '📦 Installing dependencies...'
+            if [ -f requirements.txt ]; then
+              pip install -r requirements.txt --quiet
+            else
+              echo '⚠️ No requirements.txt found, skipping pip install.'
+            fi
+
+            echo '🧩 Updating Odoo modules (safe mode)...'
+            echo '🛑 Stopping Odoo service before update...'
+            sudo systemctl stop odoo17.service || true
+
+            if [ -f src/odoo-bin ]; then
+              python3 src/odoo-bin -u all -d clickops --stop-after-init || true
+            elif [ -f odoo/odoo-bin ]; then
+              python3 odoo/odoo-bin -u all -d clickops --stop-after-init || true
+            else
+              echo '⚠️ No odoo-bin found — skipping module update.'
+            fi
+
+            echo '🚀 Restarting Odoo service...'
+            sudo systemctl daemon-reload
+            sudo systemctl start odoo17.service
+            sudo systemctl status odoo17.service --no-pager -l || true
+
+            echo '✅ Deployment completed successfully!'
+          EOF

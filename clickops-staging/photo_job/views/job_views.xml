@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_photo_job_tree" model="ir.ui.view">
+        <field name="name">photo.job.tree</field>
+        <field name="model">photo.job</field>
+        <field name="arch" type="xml">
+            <tree string="Photo Jobs"
+                  decoration-success="status in ('done','live')"
+                  decoration-danger="status == 'draft' and shooting_date_start &lt; context_today()">
+                <field name="job_name"/>
+                <field name="area"/>
+                <!--                <field name="shooting_date"/>-->
+                <field name="subject_count"/>
+                <field name="name" string="Job Code"/>
+                <field name="client" string="Client"/>
+                <field name="shooting_date_start" string="Shoot Start"/>
+                <field name="shooting_date_end" string="Shoot End"/>
+                <field name="status"/>
+                <field name="subject_count" string="Subjects (#)" widget="statinfo"/>
+                <field name="published_percent" string="Published (%)" widget="progressbar"/>
+                <field name="order_count" string="Orders (#)"/>
+                <field name="revenue"/>
+                <field name="write_date" string="Last Update"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="view_photo_job_form_full" model="ir.ui.view">
+        <field name="name">photo.job.form.full</field>
+        <field name="model">photo.job</field>
+        <field name="arch" type="xml">
+
+            <form string="Photo Job">
+
+                <header>
+
+                    <button name="action_mark_ready"
+                            type="object"
+                            string="✅ Set Ready"
+                            class="btn-primary"
+                            invisible="status != 'draft'"/>
+
+                    <button name="action_publish"
+                            type="object"
+                            string="Publish"
+                            class="btn-primary"
+                            invisible="status in ['live','archived']"/>
+
+                    <button name="action_unpublish"
+                            type="object"
+                            string="Unpublish"
+                            class="btn-secondary"
+                            invisible="status != 'live'"/>
+
+                    <button name="action_archive"
+                            type="object"
+                            string="Archive"
+                            class="btn-secondary"
+                            invisible="status == 'archived'"/>
+
+                    <button name="unlink"
+                            type="object"
+                            string="Delete"
+                            class="btn-danger"
+                            confirm="Are you sure? Only Draft can be deleted."
+                            invisible="status != 'draft'"/>
+
+                    <separator/>
+
+                    <field name="status"
+                           widget="statusbar"
+                           statusbar_visible="draft,ready,live,archived"
+                           statusbar_colors="draft:gray;ready:blue;live:green;archived:dark"/>
+
+                </header>
+
+                <sheet>
+
+                    <!-- Title -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" class="oe_inline"/>
+                            <span>—</span>
+                            <field name="job_name" class="oe_inline" required="1"/>
+                        </h1>
+
+                        <div style="margin-top:4px; color:#6c757d;">
+                            <field name="description" placeholder="Internal notes for the team"/>
+                        </div>
+                    </div>
+
+
+                    <!-- ONE COLUMN LAYOUT -->
+                    <group col="1">
+
+                        <!-- OVERVIEW TITLE -->
+                        <div style="margin:0 0 10px 0; font-size:15px; font-weight:600;">
+                            Overview
+                        </div>
+
+                        <!-- OVERVIEW CARDS -->
+                        <div style="display:flex; gap:15px; margin-bottom:20px;">
+
+                            <!-- Subjects -->
+                            <div style="flex:1; text-align:center; background:#f8f9fa; padding:12px 0; border-radius:10px;">
+                                <div style="font-size:12px; color:#6c757d;">Subjects</div>
+                                <div style="font-size:22px; font-weight:bold;">
+                                    <field name="subject_count" readonly="1"/>
+                                </div>
+                            </div>
+
+                            <!-- Missing Info -->
+                            <div style="flex:1; text-align:center; background:#f8f9fa; padding:12px 0; border-radius:10px;">
+                                <div style="font-size:12px; color:#6c757d;">Missing Info</div>
+                                <div style="font-size:22px; font-weight:bold; color:#dc3545;">
+                                    <field name="missing_info_count" readonly="1"/>
+                                </div>
+                            </div>
+
+                            <!-- Published -->
+                            <div style="flex:1; text-align:center; background:#f8f9fa; padding:12px 0; border-radius:10px;">
+                                <div style="font-size:12px; color:#6c757d;">Published</div>
+                                <div style="font-size:22px; font-weight:bold; color:#198754;">
+                                    <field name="published_percent" readonly="1"/>%
+                                </div>
+                            </div>
+
+                            <!-- Sold -->
+                            <div style="flex:1; text-align:center; background:#f8f9fa; padding:12px 0; border-radius:10px;">
+                                <div style="font-size:12px; color:#6c757d;">Sold</div>
+                                <div style="font-size:22px; font-weight:bold;">
+                                    <field name="order_count" readonly="1"/>
+                                </div>
+                            </div>
+
+                            <!-- Revenue -->
+                            <div style="flex:1; text-align:center; background:#f8f9fa; padding:12px 0; border-radius:10px;">
+                                <div style="font-size:12px; color:#6c757d;">Revenue</div>
+                                <div style="font-size:22px; text-align:center; font-weight:bold;">
+                                    <field name="revenue" readonly="1"/>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- QUICK ACTIONS TITLE -->
+                        <div style="margin:15px 0 10px 0; font-size:15px; font-weight:600;">
+                            Quick Actions
+                        </div>
+
+                        <!-- QUICK ACTIONS BUTTONS -->
+                        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:25px;">
+
+                            <button name="%(photo_job.action_import_roster_wizard)d"
+                                    type="action"
+                                    string="Import Roster"
+                                    class="btn-secondary"
+                                    invisible="status =='archived' "/>
+
+                            <button name="action_open_add_subject_page"
+                                    type="object"
+                                    string="Add Via Link"
+                                    class="btn-secondary"
+                                    icon="fa-external-link"/>
+                            <!--                            <button name="action_open_subjects_kanban"-->
+                            <!--                                    type="object"-->
+                            <!--                                    string="Open Subjects"-->
+                            <!--                                    class="btn-secondary"-->
+                            <!--                            />-->
+
+
+                            <button name="action_open_subjects_kanban"
+                                    type="object"
+                                    string="Open Gallery"
+                                    class="btn-secondary"/>
+
+                            <button name="create_zip_template"
+                                    type="object"
+                                    string="Download Gallery Folder Template"
+                                    class="btn-secondary"/>
+                            <button name="action_import_zip_2"
+                                    type="object"
+                                    string="Import Gallery Folder Zip"
+                                    class="btn-secondary"/>
+
+
+                            <!--                            <button name="%(photo_job.action_photo_job_qr_pdf)d"-->
+                            <!--                                    type="action"-->
+                            <!--                                    string="Print QR PDF"-->
+                            <!--                                    class="btn-primary"/>-->
+
+
+                        </div>
+
+
+                        <!-- JOB DETAILS (Moved under Overview) -->
+                        <!--                        <div style="margin:20px 0 10px 0; font-size:15px; font-weight:600;">-->
+                        <!--                            Job Details-->
+                        <!--                        </div>-->
+
+                        <!--                        <group>-->
+                        <!--                            <field name="client"/>-->
+                        <!--                            <field name="area"/>-->
+                        <!--                            <field name="shooting_date_start" string="Shooting Start Date/Time"/>-->
+                        <!--                            <field name="shooting_date_end" string="Shooting End Date/Time"/>-->
+                        <!--                            <field name="shooting_date"/>-->
+                        <!--                            <field name="user_id"/>-->
+                        <!--                            <field name="create_date" string="Create On" readonly="1"/>-->
+                        <!--                            <field name="create_uid" string="Created By" readonly="1"/>-->
+                        <!--                            <field name="write_date" string="Last Update On" readonly="1"/>-->
+                        <!--                            <field name="write_uid" string="Last Update by" readonly="1"/>-->
+                        <!--                        </group>-->
+
+                    </group>
+
+
+                    <!-- NOTEBOOK TABS -->
+                    <notebook>
+
+                        <!-- Subjects -->
+                        <page string="Job Details">
+                            <group>
+                                <field name="client"/>
+                                <field name="area"/>
+                                <field name="shooting_date_start" string="Shooting Start Date/Time"/>
+                                <field name="shooting_date_end" string="Shooting End Date/Time"/>
+<!--                                <field name="shooting_date"/>-->
+                                <field name="user_id"/>
+                                <field name="create_date" string="Create On" readonly="1"/>
+                                <field name="create_uid" string="Created By" readonly="1"/>
+                                <field name="write_date" string="Last Update On" readonly="1"/>
+                                <field name="write_uid" string="Last Update by" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Subjects">
+                            <field name="subject_ids"
+                                   context="{'default_job_id': active_id}"
+                                   editable="bottom">
+                                <tree editable="bottom">
+                                    <field name="subject_id_display"/>
+                                    <field name="name"/>
+                                    <field name="guardian_name"/>
+                                    <field name="purchaser_type"/>
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                    <field name="is_published"/>
+                                    <!--                                    <field name="under_legal_age"/>-->
+                                    <button name="action_open_gallery"
+                                            type="object"
+                                            string="Open Gallery"
+                                            class="btn-link"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <!-- Missing Info -->
+                        <page string="Missing Information">
+
+                            <group>
+                                <field name="missing_info_count" readonly="1"/>
+                                <!--                                <field name="missing_subjects" />-->
+                            </group>
+
+                            <field name="missing_subjects"
+                                   domain="[('job_id','=',id)]"
+                                   editable="bottom">
+                                <tree create="false" editable="bottom">
+                                    <field name="subject_id_display"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="guardian_name"/>
+                                    <field name="email"/>
+                                    <field name="phone"/>
+                                    <!--                                    <field name="under_legal_age"/>-->
+                                </tree>
+                            </field>
+
+                        </page>
+                        <!-- QR Pack -->
+                        <!--                        <page string="QR Pack">-->
+                        <!--                            <group>-->
+                        <!--                                <button name="action_generate_qr_pack"-->
+                        <!--                                        type="object"-->
+                        <!--                                        string="Generate QR Pack"-->
+                        <!--                                        class="btn-primary"/>-->
+                        <!--                            </group>-->
+
+                        <!--                            <group>-->
+                        <!--                                <field name="subject_count" readonly="1"/>-->
+                        <!--                                <field name="missing_info_count" readonly="1"/>-->
+                        <!--                                <field name="published_percent" readonly="1"/>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                        <page string="QR Codes">
+                            <!--                            <field name="qr_pack_ids">-->
+                            <!--                                <kanban>-->
+                            <!--                                    <templates>-->
+                            <!--                                        <t t-name="kanban-box">-->
+                            <!--                                            <div class="oe_kanban_global_click o_kanban_record">-->
+                            <!--                                                <div>-->
+                            <!--                                                    <img t-att-src="'data:image/png;base64,%s' % record.qr_image.value"-->
+                            <!--                                                         style="max-width:150px; border-radius:10px;"/>-->
+                            <!--                                                </div>-->
+                            <!--                                                <div>-->
+                            <!--                                                    <a t-att-href="'/web/content/%s?download=1' % record.attachment_id.value"-->
+                            <!--                                                       class="btn btn-primary btn-sm mt-2">-->
+                            <!--                                                        Download-->
+                            <!--                                                    </a>-->
+                            <!--                                                </div>-->
+                            <!--                                            </div>-->
+                            <!--                                        </t>-->
+                            <!--                                    </templates>-->
+                            <!--                                </kanban>-->
+                            <!--                            </field>-->
+
+                            <!-- زر تحميل ZIP -->
+                            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:25px;">
+                                <button name="action_download_qrs_zip"
+                                        string="Download QR Pack ZIP"
+                                        type="object"
+                                        class="btn btn-secondary mt-3"/>
+                                <button name="action_download_qr_pdf" type="object" class="btn btn-secondary mt-3"
+                                        string="Print QR PDF"/>
+                            </div>
+                            <!--                            <button name="action_generate_qr_pack"-->
+                            <!--                                    type="object"-->
+                            <!--                                    string="Generate QR Pack"-->
+                            <!--                                    class="btn-secondary"/>-->
+                        </page>
+
+                        <!-- Settings -->
+                        <page string="Selling Settings">
+
+                            <group>
+                                <field name="watermark_profile_id"/>
+                                <field name="gallery_expiry_date"/>
+                                <field name="pricelist_id"/>
+                                <field name="tax_profile_id"/>
+                                <field name="packages" widget="many2many_tags"/>
+                            </group>
+
+                            <!--                            <group>-->
+                            <!--                                <field name="enable_digital" widget="boolean_toggle"/>-->
+                            <!--                                <field name="enable_prints" widget="boolean_toggle"/>-->
+                            <!--                                <field name="enable_merch" widget="boolean_toggle"/>-->
+                            <!--                                <field name="enable_bundles" widget="boolean_toggle"/>-->
+                            <!--                            </group>-->
+
+                        </page>
+                        <!-- Activity -->
+                        <!--                        <page string="Activity">-->
+                        <!--                            <chatter/>-->
+                        <!--                        </page>-->
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_photo_job_kanban" model="ir.ui.view">
+        <field name="name">photo.job.kanban</field>
+        <field name="model">photo.job</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="area">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong>
+                                <field name="name"/>
+                            </strong>
+                            <div>
+                                <field name="job_name"/>
+                            </div>
+                            <div>
+                                <field name="shooting_date_start"/>
+                            </div>
+                            <div>
+                                <field name="subject_count"/>
+                                Subjects
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Calendar -->
+    <record id="view_photo_job_calendar" model="ir.ui.view">
+        <field name="name">photo.job.calendar</field>
+        <field name="model">photo.job</field>
+        <field name="arch" type="xml">
+            <calendar string="Photo Jobs Calendar" date_start="shooting_date_start" color="area">
+                <field name="job_name"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_photo_job_search" model="ir.ui.view">
+        <field name="name">photo.job.search</field>
+        <field name="model">photo.job</field>
+        <field name="arch" type="xml">
+            <search string="Search Photo Jobs">
+                <field name="name"/>
+                <field name="job_name"/>
+                <field name="client"/>
+                <field name="area"/>
+                <filter name="status_draft" string="Draft" domain="[('status','=','draft')]"/>
+                <filter name="status_ready" string="Ready" domain="[('status','=','ready')]"/>
+                <filter name="status_live" string="Live" domain="[('status','=','live')]"/>
+                <filter name="archived" string="Archived" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_photo_job" model="ir.actions.act_window">
+        <field name="name">Jobs</field>
+        <field name="res_model">photo.job</field>
+        <field name="view_mode">tree,form,kanban,calendar</field>
+        <field name="search_view_id" ref="view_photo_job_search"/>
+    </record>
+
+    <menuitem id="menu_photo_root" name="Photo Jobs" sequence="0"/>
+    <menuitem id="menu_photo_job" name="Jobs" parent="photo_job.menu_photo_root"
+              sequence="0" action="photo_job.action_photo_job"/>
+
+    <menuitem id="photo_jobs_config_menu"
+              name="Configuration"
+              parent="photo_job.menu_photo_root"
+              sequence="90"/>
+
+    <!-- ========================= -->
+    <!-- Categories Action/Menu    -->
+    <!-- ========================= -->
+    <record id="action_photo_public_categories" model="ir.actions.act_window">
+        <field name="name">Packages</field>
+        <field name="res_model">product.public.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="photo_jobs_menu_public_categories"
+              name="Packages"
+              parent="photo_job.photo_jobs_config_menu"
+              action="photo_job.action_photo_public_categories"
+              sequence="1"/>
+
+    <!-- ========================= -->
+    <!-- Auto Create Products      -->
+    <!-- ========================= -->
+    <!--    <record id="action_photo_auto_create_products" model="ir.actions.act_window">-->
+    <!--        <field name="name">Auto Create Products</field>-->
+    <!--        <field name="res_model">product.auto.create</field>-->
+    <!--        <field name="view_mode">tree,form</field>-->
+    <!--    </record>-->
+
+    <menuitem id="photo_jobs_menu_auto_create_products_conf"
+              name="Products"
+              parent="photo_job.photo_jobs_config_menu"
+              action="photo_job.action_product_auto_create"
+              sequence="2"/>
+
+</odoo>

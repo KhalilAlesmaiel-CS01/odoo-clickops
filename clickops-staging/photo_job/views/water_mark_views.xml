@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_watermark_profile_tree" model="ir.ui.view">
+        <field name="name">photo.watermark.profile.tree</field>
+        <field name="model">photo.watermark.profile</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wm_type"/>
+                <field name="position"/>
+                <field name="opacity"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_watermark_profile_form" model="ir.ui.view">
+        <field name="name">photo.watermark.profile.form</field>
+        <field name="model">photo.watermark.profile</field>
+        <field name="arch" type="xml">
+            <form string="Watermark Profile">
+                <header>
+                    <button name="action_preview" type="object" string="Preview" class="btn-secondary"/>
+                    <field name="active" widget="boolean_toggle" class="ml-auto"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="wm_type"/>
+                            <field name="description"/>
+                        </group>
+                        <group invisible="wm_type == 'text'">
+                            <field name="image" widget="image" class="oe_avatar"/>
+                        </group>
+                        <group invisible="wm_type == 'image'">
+                            <field name="text"/>
+                            <field name="font_size"/>
+                        </group>
+                    </group>
+
+                    <group string="Display Settings">
+                        <field name="position"/>
+                        <field name="opacity"/>
+                        <field name="rotation"/>
+                        <field name="margin_x"/>
+                        <field name="margin_y"/>
+                    </group>
+
+                    <group string="Preview">
+                        <field name="preview_image" widget="image" class="oe_avatar"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_watermark_profile" model="ir.actions.act_window">
+        <field name="name">Watermark Profiles</field>
+        <field name="res_model">photo.watermark.profile</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_photo_watermark_root" name="Watermarks" parent="photo_job.menu_photo_root"
+              sequence="40" action="action_watermark_profile"/>
+</odoo>

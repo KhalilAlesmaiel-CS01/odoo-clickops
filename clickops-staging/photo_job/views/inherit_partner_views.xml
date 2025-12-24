@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_partner_form_inherit_subscription" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.subscription</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <!-- Settings shortcuts -->
+                    <button name="action_open_plan_settings" type="object"
+                            string="Plans And Subscriptions" class="btn-primary"/>
+                    <button name="action_open_storage_policy" type="object"
+                            string="Storage Policy" class="btn-secondary"/>
+                    <!--                    <button name="action_open_domain_settings" type="object"-->
+                    <!--                            string="Domain Settings" class="btn-secondary"/>-->
+                </header>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Subscription">
+                    <group>
+                        <field name="plan_id"/>
+                        <field name="status"/>
+                        <field name="signup_date" readonly="1"/>
+                        <field name="storage_used" readonly="1"/>
+                        <field name="domain"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_res_partner_photographer_filter" model="ir.ui.view">
+        <field name="name">res.partner.photographer.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Search Photographers">
+
+                <!-- Search fields -->
+                <field name="name" string="Photographer Name"/>
+                <field name="email" string="Email"/>
+                <field name="domain" string="Subdomain"/>
+
+                <!-- Filters -->
+                <filter name="filter_active" string="Active" domain="[('status','=','active')]"/>
+                <filter name="filter_inactive" string="Inactive" domain="[('status','=','inactive')]"/>
+                <filter name="filter_expired" string="Expired" domain="[('status','=','expired')]"/>
+
+                <!-- Filter by Plan -->
+                <filter name="filter_plan" string="Plan Type" domain="[('plan_id','!=',False)]"/>
+
+                <!-- Group By -->
+                <group expand="0" string="Group By">
+                    <filter name="group_by_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+                    <filter name="group_by_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+<!--    <record id="view_product_public_category_form_inherit_description" model="ir.ui.view">-->
+<!--        <field name="name">product.public.category.form.inherit.description</field>-->
+<!--        <field name="model">product.public.category</field>-->
+<!--        <field name="inherit_id" ref="website_sale.view_product_public_category_form"/>-->
+<!--        <field name="arch" type="xml">-->
+
+<!--            &lt;!&ndash; إضافة حقل الوصف تحت الاسم &ndash;&gt;-->
+<!--            <xpath expr="//field[@name='name']" position="after">-->
+<!--                <field name="description"/>-->
+<!--            </xpath>-->
+
+<!--        </field>-->
+<!--    </record>-->
+
+</odoo>

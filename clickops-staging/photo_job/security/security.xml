@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="group_photo_job_admin" model="res.groups">
+    <field name="name">Photo Job Admin</field>
+  </record>
+  <record id="group_photo_job_user" model="res.groups">
+    <field name="name">Photo Job User</field>
+  </record>
+</odoo>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================== KANBAN VIEW ================== -->
+    <record id="view_photo_subject_kanban" model="ir.ui.view">
+        <field name="name">photo.subject.kanban</field>
+        <field name="model">photo.subject</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="job_id" class="o_kanban_photo_subject">
+
+                <!-- Important fields -->
+                <field name="name"/>
+                <field name="qr_image"/>
+                <field name="guardian_name"/>
+                <field name="under_legal_age"/>
+                <field name="is_published"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+
+                        <div class="o_kanban_record shadow-sm rounded-lg p-2 oe_kanban_global_click">
+
+                            <!-- QR IMAGE -->
+                            <div class="text-center mb-2">
+                                <t t-if="record.qr_image.value">
+                                    <img t-att-src="'data:image/png;base64,%s' % record.qr_image.value"
+                                         style="max-width:80px;" loading="lazy"/>
+                                </t>
+                                <t t-if="record.qr_image.value == False">
+                                    <span class="text-muted small">No QR</span>
+                                </t>
+                            </div>
+
+                            <!-- NAME -->
+                            <div class="text-center small text-muted">
+                                <t t-esc="record.name.value"/>
+                            </div>
+
+                            <!-- GUARDIAN -->
+                            <div class="text-center small text-muted">
+                                <t t-if="record.under_legal_age.value == True">👨‍👧 Guardian:</t>
+                                <t t-esc="record.guardian_name.value"/>
+                            </div>
+
+                            <!--                             PUBLISHED STATUS -->
+                            <div class="text-center small">
+                                <t t-if="record.is_published.value" class="text-success">
+                                    ✔ Published
+                                </t>
+                                <t t-if="record.is_published.value == False" class="text-danger">
+                                    ✖ Unpublished
+                                </t>
+                            </div>
+
+                            <!-- FOOTER BUTTON -->
+                            <div class="o_kanban_footer d-flex justify-content-center gap-2 mt-2">
+                                <button type="object"
+                                        name="action_open_gallery"
+                                        class="btn btn-sm btn-primary">
+                                    <i class="fa fa-image"/>
+                                    Gallery
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- ================== TREE VIEW ================== -->
+    <record id="view_photo_subject_tree" model="ir.ui.view">
+        <field name="name">photo.subject.tree</field>
+        <field name="model">photo.subject</field>
+        <field name="arch" type="xml">
+            <tree string="Subjects" editable="bottom">
+                <field name="subject_id_display" string="Subject ID" readonly="1"/>
+                <field name="name" string="Name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="under_legal_age"/>
+                <field name="guardian_name"/>
+                <field name="is_published"/>
+                <button name="action_open_gallery" type="object"
+                        string="Gallery" icon="fa-image" class="btn-link"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ================== FORM VIEW ================== -->
+    <record id="view_photo_subject_form" model="ir.ui.view">
+        <field name="name">photo.subject.form</field>
+        <field name="model">photo.subject</field>
+        <field name="arch" type="xml">
+            <form string="Photo Subject">
+                <header>
+                    <field name="is_published" widget="boolean_toggle" class="ml-auto"/>
+                    <button name="action_open_gallery" type="object" string="Open Gallery"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="subject_id_display" readonly="1"/>
+                            <field name="job_id" readonly="1"/>
+                            <field name="name" required="1"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+<!--                        <group string="Guardian Info">-->
+<!--                            <field name="under_legal_age"/>-->
+<!--                            <field name="guardian_name"/>-->
+<!--                            <field name="guardian_email"/>-->
+<!--                            <field name="guardian_phone"/>-->
+<!--                        </group>-->
+                    </group>
+
+                    <group string="QR Code">
+                        <field name="qr_image" widget="image" class="oe_avatar" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Gallery">
+                            <field name="photo_ids" context="{'default_subject_id': id}" mode="kanban,tree,form"/>
+                        </page>
+                        <page string="Contact">
+                            <field name="contact_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================== SEARCH VIEW ================== -->
+    <record id="view_photo_subject_search" model="ir.ui.view">
+        <field name="name">photo.subject.search</field>
+        <field name="model">photo.subject</field>
+        <field name="arch" type="xml">
+            <search string="Search Subjects">
+                <field name="name" string="Name"/>
+                <field name="email"/>
+                <field name="guardian_name"/>
+                <field name="job_id"/>
+
+                <filter name="under_legal_age" string="Under Legal Age"
+                        domain="[('under_legal_age','=',True)]"/>
+                <filter name="is_published" string="Published"
+                        domain="[('is_published','=',True)]"/>
+                <filter name="not_published" string="Unpublished"
+                        domain="[('is_published','=',False)]"/>
+
+                <!--                <group expand="0" string="Group By">-->
+                <!--                    <filter name="group_job" string="Job" context="{'group_by':'job_id'}"/>-->
+                <!--                    <filter name="group_guardian" string="Guardian" context="{'group_by':'guardian_name'}"/>-->
+                <!--                    <filter name="group_published" string="Published" context="{'group_by':'is_published'}"/>-->
+                <!--                </group>-->
+            </search>
+        </field>
+    </record>
+
+    <!-- ================== ACTION ================== -->
+    <record id="action_photo_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">photo.subject</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_photo_subject_search"/>
+    </record>
+
+    <menuitem id="menu_photo_subject" name="Subjects"
+              parent="photo_job.menu_photo_root"
+              action="action_photo_subject" sequence="20"/>
+
+</odoo>

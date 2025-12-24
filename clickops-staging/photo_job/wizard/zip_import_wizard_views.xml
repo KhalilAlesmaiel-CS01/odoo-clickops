@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_photo_job_zip_import_wizard" model="ir.ui.view">
+        <field name="name">photo.job.zip.import.wizard.form</field>
+        <field name="model">photo.job.zip.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import ZIP">
+                <group>
+                    <field name="upload_zip" filename="zip_filename"/>
+                </group>
+
+                <footer>
+                    <button string="Import"
+                            type="object"
+                            name="action_import"
+                            class="btn-primary"/>
+
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

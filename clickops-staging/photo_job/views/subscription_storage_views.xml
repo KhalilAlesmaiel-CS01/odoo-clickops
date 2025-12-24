@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_subscription_storage_tree" model="ir.ui.view">
+        <field name="name">subscription.storage.tree</field>
+        <field name="model">subscription.storage</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="photographer_id"/>
+                <field name="total_storage"/>
+                <field name="used_storage"/>
+                <field name="remaining_storage"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_subscription_storage_form" model="ir.ui.view">
+        <field name="name">subscription.storage.form</field>
+        <field name="model">subscription.storage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="photographer_id"/>
+                        <field name="total_storage"/>
+                        <field name="used_storage"/>
+                        <field name="remaining_storage" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_subscription_storage" model="ir.actions.act_window">
+        <field name="name">Storage</field>
+        <field name="res_model">subscription.storage</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="menu_subscription_storage" name="Storage" parent="photo_job.menu_subscription_root"
+              action="action_subscription_storage"/>
+</odoo>

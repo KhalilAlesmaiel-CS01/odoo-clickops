@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_job_creation_wizard_form" model="ir.ui.view">
+        <field name="name">photo.job.create.wizard.form</field>
+        <field name="model">photo.job.create.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Photo Job" class="o_photo_job_wizard">
+
+                <!-- Progress indicator -->
+                <div class="wizard_progress" style="padding: 12px; background: #f8f9fa; margin-bottom: 12px;">
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <div style="flex:1; text-align:center;">
+                            <span style="display:inline-block; width:28px; height:28px; border-radius:50%; background:#007bff; color:white; line-height:28px; font-weight:bold;">1</span>
+                            <div style="font-size:12px;">Basic</div>
+                        </div>
+                        <div style="flex:1; height:2px; background:#dee2e6;"></div>
+                        <div style="flex:1; text-align:center;">
+                            <span style="display:inline-block; width:28px; height:28px; border-radius:50%; background:#6c757d; color:white; line-height:28px; font-weight:bold;">2</span>
+                            <div style="font-size:12px;">Subjects</div>
+                        </div>
+                        <div style="flex:1; height:2px; background:#dee2e6;"></div>
+                        <div style="flex:1; text-align:center;">
+                            <span style="display:inline-block; width:28px; height:28px; border-radius:50%; background:#6c757d; color:white; line-height:28px; font-weight:bold;">3</span>
+                            <div style="font-size:12px;">Upload</div>
+                        </div>
+                        <div style="flex:1; height:2px; background:#dee2e6;"></div>
+                        <div style="flex:1; text-align:center;">
+                            <span style="display:inline-block; width:28px; height:28px; border-radius:50%; background:#6c757d; color:white; line-height:28px; font-weight:bold;">4</span>
+                            <div style="font-size:12px;">Review</div>
+                        </div>
+                    </div>
+                </div>
+
+                <sheet>
+                    <!-- STEP 1 -->
+                    <group invisible="current_step != 'step1_basic'">
+                        <div style="font-size:16px; font-weight:600; margin-bottom:8px;">Step 1: Basic Info</div>
+                        <field name="job_name" required="1"/>
+                        <field name="description"/>
+                        <group>
+                            <field name="client_id"/>
+                            <field name="area"/>
+                        </group>
+                        <group>
+                            <field name="shooting_date_start"/>
+                            <field name="shooting_date_end"/>
+                        </group>
+                        <field name="draft_job_id" invisible="1"/>
+                    </group>
+
+                    <!-- STEP 2 -->
+                    <group invisible="current_step != 'step2_subjects'">
+                        <div style="font-size:16px; font-weight:600; margin-bottom:8px;">Step 2: Subjects</div>
+
+                        <field name="has_subject_list" widget="boolean_toggle"
+                               string="Do you have a subject list (CSV)?" options="{'label': 'Yes / No'}"/>
+
+                        <group invisible="not show_subject_import">
+                            <div style="margin:10px 0; padding:10px; background:#e7f3ff; border-radius:4px;">
+                                <strong>Import from CSV</strong>
+                                <p style="font-size:12px;">Columns: Subject_Name, Subject_Email, Subject_Phone, Guardian_1_Name, ...</p>
+                                <field name="import_csv_file" filename="import_csv_filename"/>
+                                <field name="import_csv_filename" invisible="1"/>
+                                <button name="action_import_csv" type="object" string="Import CSV"
+                                        class="btn-primary" invisible="not import_csv_file"/>
+                            </div>
+                        </group>
+
+                        <group invisible="not show_manual_entry">
+                            <div style="margin:10px 0; padding:10px; background:#fff3cd; border-radius:4px;">
+                                <strong>Add manually</strong>
+                                <field name="subject_ids" nolabel="1">
+                                    <tree editable="bottom" create="1" delete="1">
+                                        <field name="name" required="1"/>
+                                        <field name="email"/>
+                                        <field name="phone"/>
+                                        <field name="guardian_name"/>
+                                        <field name="guardian_email"/>
+                                        <field name="guardian_phone"/>
+                                        <field name="under_legal_age"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </group>
+
+                        <div style="margin-top:10px;">
+                            <field name="wants_download_template" widget="boolean_toggle"
+                                   string="Do you want to download a template ZIP?" options="{'label': 'Yes / No'}"/>
+                            <group invisible="not wants_download_template">
+                                <button name="action_download_template" type="object" class="btn-secondary"
+                                        string="Download Template ZIP" invisible="not draft_job_id"/>
+                            </group>
+                        </div>
+                    </group>
+
+                    <!-- STEP 3 -->
+                    <group invisible="current_step != 'step3_upload'">
+                        <div style="font-size:16px; font-weight:600; margin-bottom:8px;">Step 3: Upload Photos</div>
+                        <div style="margin:10px 0; padding:10px; background:#fff3cd; border-radius:4px;">
+                            <p style="margin:0;">Upload a ZIP with folders per subject. Folder name should match subject name.</p>
+                        </div>
+                        <field name="upload_zip_file" filename="upload_zip_filename"/>
+                        <field name="upload_zip_filename" invisible="1"/>
+                        <button name="action_upload_zip" type="object" class="btn-primary"
+                                string="Upload &amp; Process ZIP" invisible="not upload_zip_file"/>
+                    </group>
+
+                    <!-- STEP 4 -->
+                    <group invisible="current_step != 'step4_review'">
+                        <div style="font-size:16px; font-weight:600; margin-bottom:8px;">Step 4: Review &amp; Submit</div>
+                        <group>
+                            <field name="draft_job_id" readonly="1"/>
+                            <field name="job_name" readonly="1"/>
+                            <field name="client_id" readonly="1"/>
+                            <field name="area" readonly="1"/>
+                            <field name="shooting_date_start" readonly="1"/>
+                            <field name="shooting_date_end" readonly="1"/>
+                        </group>
+                        <div style="margin:10px 0; padding:10px; background:#f8f9fa; border-radius:4px;">
+                            <p style="margin:0;">Ensure subjects are added and photos uploaded if required. You can submit without photos; job stays ready for later uploads.</p>
+                        </div>
+                    </group>
+
+                    <field name="current_step" invisible="1"/>
+                    <field name="show_subject_import" invisible="1"/>
+                    <field name="show_manual_entry" invisible="1"/>
+                    <field name="show_upload_step" invisible="1"/>
+                </sheet>
+
+                <footer>
+                    <button name="action_previous_step" type="object" string="Previous"
+                            class="btn-secondary" invisible="current_step == 'step1_basic'"/>
+                    <button name="action_next_step" type="object" string="Next"
+                            class="btn-primary" invisible="current_step == 'step4_review'"/>
+                    <button name="action_final_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="current_step != 'step4_review'"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_job_creation_wizard" model="ir.actions.act_window">
+        <field name="name">Create Photo Job (Wizard)</field>
+        <field name="res_model">photo.job.create.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_create_job_wizard"
+              name="Create Job (Wizard)"
+              parent="photo_job.menu_photo_job"
+              action="photo_job.action_job_creation_wizard"
+              sequence="1"/>
+
+</odoo>
+
